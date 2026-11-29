@@ -99,6 +99,29 @@
   </xsl:template>
 
   <!-- ============================================= -->
+  <!-- e-mail (stringProperty named 'email')         -->
+  <!-- ============================================= -->
+
+  <!-- Well-formed addresses are mailto links, wrong -->
+  <!-- ones are shown in red, empty ones are skipped -->
+  <xsl:template match="stringProperty[@name='email']">
+    <xsl:variable name="email" select="normalize-space(.)"/>
+    <xsl:choose>
+      <xsl:when test="$email = ''"/>
+      <xsl:when test="proteus-utils:is_valid_email($email)">
+        <a href="mailto:{$email}">
+          <xsl:value-of select="$email"/>
+        </a>
+      </xsl:when>
+      <xsl:otherwise>
+        <span class="invalid_email">
+          <xsl:value-of select="$email"/>
+        </span>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <!-- ============================================= -->
   <!-- enumProperty                                  -->
   <!-- ============================================= -->
 

@@ -38,3 +38,7 @@ span.tbd {
   color: red;
   font-weight: bold;
 }
+
+span.invalid_email {
+  color: red;
+}

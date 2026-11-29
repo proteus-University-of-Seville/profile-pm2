@@ -268,7 +268,14 @@
             <xsl:text> (</xsl:text>
             <xsl:value-of select="proteus-utils:i18n(concat('archetype.prop_name.', @name))"/>
             <xsl:text>: </xsl:text>
-            <xsl:value-of select="normalize-space(.)"/>
+            <xsl:choose>
+              <xsl:when test="@name='email'">
+                <xsl:apply-templates select="."/>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="normalize-space(.)"/>
+              </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>)</xsl:text>
           </xsl:for-each>
           <xsl:if test="normalize-space($description) != ''">

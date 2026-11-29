@@ -231,9 +231,16 @@
           <xsl:with-param name="key" select="concat('archetype.prop_name.', @name)"/>
         </xsl:call-template>
         <xsl:text>: </xsl:text>
-        <xsl:call-template name="tex">
-          <xsl:with-param name="text" select="normalize-space(.)"/>
-        </xsl:call-template>
+        <xsl:choose>
+          <xsl:when test="@name='email'">
+            <xsl:apply-templates select="."/>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:call-template name="tex">
+              <xsl:with-param name="text" select="normalize-space(.)"/>
+            </xsl:call-template>
+          </xsl:otherwise>
+        </xsl:choose>
         <xsl:text>)</xsl:text>
       </xsl:for-each>
       <xsl:if test="normalize-space($description) != ''">

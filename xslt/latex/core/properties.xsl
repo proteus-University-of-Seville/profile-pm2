@@ -153,6 +153,27 @@
   </xsl:template>
 
   <!-- ============================================= -->
+  <!-- e-mail (stringProperty named 'email')         -->
+  <!-- ============================================= -->
+
+  <!-- Well-formed addresses are mailto links, wrong -->
+  <!-- ones are shown in red, empty ones are skipped -->
+  <xsl:template match="stringProperty[@name='email']">
+    <xsl:variable name="email" select="normalize-space(.)"/>
+    <xsl:choose>
+      <xsl:when test="$email = ''"/>
+      <xsl:when test="proteus-utils:is_valid_email($email)">
+        <xsl:value-of select="proteus-utils:latex_email($email)"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:text>\textcolor{red}{</xsl:text>
+        <xsl:value-of select="proteus-utils:latex_escape($email)"/>
+        <xsl:text>}</xsl:text>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <!-- ============================================= -->
   <!-- unitProperty                                  -->
   <!-- ============================================= -->
 
