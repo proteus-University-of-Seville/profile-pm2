@@ -154,10 +154,11 @@ span.class_pill {
   letter-spacing: .05em;
   text-transform: uppercase;
   /* class labels may embed a literal newline (e.g. "Nonfunctional\n       */
-  /* requirement") precisely to keep long pills from forcing the header's  */
-  /* name column wide; pre-line respects that break while still collapsing */
-  /* and wrapping normally otherwise.                                      */
-  white-space: pre-line;
+  /* requirement") to keep long pills from forcing the header's name       */
+  /* column wide; the template keeps it (i18n_multiline) and pre breaks    */
+  /* the label only there, as in the archetype buttons of the GUI, so the  */
+  /* column grows to fit the longest line instead of splitting words.      */
+  white-space: pre;
   text-align: center;
   color: var(--accent);
 }

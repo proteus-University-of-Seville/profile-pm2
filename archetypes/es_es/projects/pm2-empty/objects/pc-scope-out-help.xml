@@ -8,7 +8,7 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="text" category="detail"><![CDATA[Lo que el proyecto **no** entregará, p. ej. entregables que se discutieron pero que quedan fuera por las restricciones (elementos de alcance *fuera*).
 
-*Objetos que se usan:* **Enlace simbólico** (pestaña *Documento*), **Elemento alcance** (pestaña *Solución*).]]></markdownProperty>
+*Objetos que se usan:* **Enlace simbólico** (pestaña *Documento*), **Elemento de alcance** (pestaña *Solución*).]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

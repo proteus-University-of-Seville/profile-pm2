@@ -131,7 +131,7 @@
               <!-- the span allows the icon and the class name to be shaped as a pill -->
               <span class="class_pill">
                 <img src="{concat($base_url_icons,$icon)}"/>
-                <xsl:value-of select="proteus-utils:i18n(concat('archetype.class.', $class))"/>
+                <xsl:value-of select="proteus-utils:i18n_multiline(concat('archetype.class.', $class))"/>
               </span>
             </th>
             <th class="value_column" colspan="{$span}">

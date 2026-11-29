@@ -195,7 +195,7 @@
       <th class="name_column">
         <span class="class_pill">
           <img src="{concat($base_url_icons, 'traceability-matrix.png')}"/>
-          <xsl:value-of select="proteus-utils:i18n('archetype.class.traceability-matrix')"/>
+          <xsl:value-of select="proteus-utils:i18n_multiline('archetype.class.traceability-matrix')"/>
         </span>
       </th>
       <th class="value_column" colspan="{count($col-items)}">
